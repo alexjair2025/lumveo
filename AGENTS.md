@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the sample catalog and 2D try-on in `src/features/try-on`, with TanStack Start routes as entry points; this separates presentation from facial geometry and later catalog integration.
+- Process all facial imagery in the browser with dynamically loaded MediaPipe and Canvas; this avoids uploading camera data and preserves worker-compatible SSR.
+- This initial prototype uses sample products without prices or persistent favorites; connect Lovable Cloud before adding product administration or saved customer data.
