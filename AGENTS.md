@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application structure
+
 - Keep the sample catalog and 2D try-on in `src/features/try-on`, with TanStack Start routes as entry points; this separates presentation from facial geometry and later catalog integration.
 - Process all facial imagery in the browser with dynamically loaded MediaPipe and Canvas; this avoids uploading camera data and preserves worker-compatible SSR.
 - This initial prototype uses sample products without prices or persistent favorites; connect Lovable Cloud before adding product administration or saved customer data.
+- Keep the optical workspace viewport-bound with only the product list scrolling; separate the try-on dock from its content so fixed controls remain accessible at every screen size.

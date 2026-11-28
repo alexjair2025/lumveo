@@ -50,7 +50,7 @@ function Index() {
   }
   if (!selected) return null;
   return (
-    <>
+    <div className="optical-workspace">
       <header className="app-header">
         <div className="brand">
           <Glasses strokeWidth={1.7} />
@@ -66,12 +66,7 @@ function Index() {
           >
             Colección
           </Button>
-          <Button
-            variant="ghost"
-            onClick={() =>
-              mirrorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-            }
-          >
+          <Button variant="ghost" onClick={() => mirrorRef.current?.focus({ preventScroll: true })}>
             Probador virtual <Sparkles className="text-primary" />
           </Button>
         </nav>
@@ -188,87 +183,89 @@ function Index() {
               Disponibles para prueba virtual
             </span>
           </div>
-          <div className="product-grid">
-            {visible.map((p) => (
-              <article
-                key={p.id}
-                className={`product-card ${selected.id === p.id ? "is-selected" : ""}`}
-              >
-                <div className="product-visual">
-                  <img
-                    src={p.image}
-                    alt={`Montura ${p.name} ${p.color.toLowerCase()}`}
-                    loading="eager"
-                  />
-                  {p.tag && (
-                    <span className={`product-tag ${p.tag === "Nuevo" ? "new" : ""}`}>{p.tag}</span>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className={`heart-button ${favorites.includes(p.id) ? "saved" : ""}`}
-                    title={
-                      favorites.includes(p.id) ? "Quitar de favoritos" : "Guardar en favoritos"
-                    }
-                    aria-label={`${favorites.includes(p.id) ? "Quitar" : "Guardar"} ${p.name} en favoritos`}
-                    aria-pressed={favorites.includes(p.id)}
-                    onClick={() => toggleFavorite(p.id)}
-                  >
-                    <Heart size={17} />
-                  </Button>
-                </div>
-                <div className="product-info">
-                  <div className="product-title-row">
-                    <h3>{p.name}</h3>
-                    <span className={`color-dot swatch-${p.swatch}`} title={p.color} />
-                  </div>
-                  <p>
-                    {p.shape} · {p.material}
-                  </p>
-                  <div className="product-footer">
-                    <span>{p.category}</span>
+          <div className="catalog-scroll" tabIndex={0} aria-label="Lista de monturas">
+            <div className="product-grid">
+              {visible.map((p) => (
+                <article
+                  key={p.id}
+                  className={`product-card ${selected.id === p.id ? "is-selected" : ""}`}
+                >
+                  <div className="product-visual">
+                    <img
+                      src={p.image}
+                      alt={`Montura ${p.name} ${p.color.toLowerCase()}`}
+                      loading="eager"
+                    />
+                    {p.tag && (
+                      <span className={`product-tag ${p.tag === "Nuevo" ? "new" : ""}`}>
+                        {p.tag}
+                      </span>
+                    )}
                     <Button
-                      variant={selected.id === p.id ? "secondary" : "outline"}
-                      className="try-button"
-                      aria-label={`Probar ${p.name}`}
-                      onClick={() => {
-                        setSelected(p);
-                        if (window.innerWidth <= 720)
-                          mirrorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }}
+                      variant="ghost"
+                      size="icon"
+                      className={`heart-button ${favorites.includes(p.id) ? "saved" : ""}`}
+                      title={
+                        favorites.includes(p.id) ? "Quitar de favoritos" : "Guardar en favoritos"
+                      }
+                      aria-label={`${favorites.includes(p.id) ? "Quitar" : "Guardar"} ${p.name} en favoritos`}
+                      aria-pressed={favorites.includes(p.id)}
+                      onClick={() => toggleFavorite(p.id)}
                     >
-                      {selected.id === p.id ? <Check /> : <Glasses />}
-                      {selected.id === p.id ? "Probando" : "Probar montura"}
-                      {selected.id !== p.id && <ArrowRight />}
+                      <Heart size={17} />
                     </Button>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          {visible.length === 0 && (
-            <div className="empty-results">
-              No encontramos monturas con esta selección.
-              <br />
-              <Button
-                variant="link"
-                onClick={() => {
-                  setCategory("Todos");
-                  setQuery("");
-                  setShape("Todas");
-                  setFavoritesOnly(false);
-                }}
-              >
-                Ver toda la colección
-              </Button>
+                  <div className="product-info">
+                    <div className="product-title-row">
+                      <h3>{p.name}</h3>
+                      <span className={`color-dot swatch-${p.swatch}`} title={p.color} />
+                    </div>
+                    <p>
+                      {p.shape} · {p.material}
+                    </p>
+                    <div className="product-footer">
+                      <span>{p.category}</span>
+                      <Button
+                        variant={selected.id === p.id ? "secondary" : "outline"}
+                        className="try-button"
+                        aria-label={`Probar ${p.name}`}
+                        onClick={() => {
+                          setSelected(p);
+                        }}
+                      >
+                        {selected.id === p.id ? <Check /> : <Glasses />}
+                        {selected.id === p.id ? "Probando" : "Probar montura"}
+                        {selected.id !== p.id && <ArrowRight />}
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          )}
-          <p className="catalog-note">
-            <Sparkles />
-            Colección de muestra · Los modelos comerciales se incorporarán después.
-          </p>
+            {visible.length === 0 && (
+              <div className="empty-results">
+                No encontramos monturas con esta selección.
+                <br />
+                <Button
+                  variant="link"
+                  onClick={() => {
+                    setCategory("Todos");
+                    setQuery("");
+                    setShape("Todas");
+                    setFavoritesOnly(false);
+                  }}
+                >
+                  Ver toda la colección
+                </Button>
+              </div>
+            )}
+            <p className="catalog-note">
+              <Sparkles />
+              Colección de muestra · Los modelos comerciales se incorporarán después.
+            </p>
+          </div>
         </section>
-        <div ref={mirrorRef} className="tryon-panel">
+        <div ref={mirrorRef} className="tryon-dock" tabIndex={-1} aria-label="Probador virtual">
           <TryOn product={selected} />
         </div>
       </main>
@@ -280,6 +277,6 @@ function Index() {
         </span>
         <span>Una mirada diferente. Muy tú.</span>
       </footer>
-    </>
+    </div>
   );
 }
