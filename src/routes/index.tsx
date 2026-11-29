@@ -16,13 +16,13 @@ import { TryOn } from "@/features/try-on/try-on";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "opti virtual · Encuentra tu próxima mirada" },
+      { title: "LUMVEO el salvador · Encuentra tu próxima mirada" },
       {
         name: "description",
         content:
-          "Explora monturas y pruébatelas con tu cámara o una foto. Tu nueva mirada empieza en opti virtual.",
+          "Explora monturas y pruébatelas con tu cámara o una foto. Tu nueva mirada empieza en LUMVEO el salvador.",
       },
-      { property: "og:title", content: "opti virtual · Tu espejo virtual" },
+      { property: "og:title", content: "LUMVEO el salvador · Tu espejo virtual" },
       {
         property: "og:description",
         content: "Descubre tu estilo y prueba monturas en tu rostro, sin salir de casa.",
@@ -55,7 +55,7 @@ function Index() {
         <div className="brand">
           <Glasses strokeWidth={1.7} />
           <span>
-            opti <span>virtual</span>
+            LUMVEO <span>el salvador</span>
           </span>
         </div>
         <nav className="header-nav" aria-label="Navegación principal">
@@ -270,7 +270,7 @@ function Index() {
         </div>
       </main>
       <footer className="app-footer">
-        <span className="footer-mark">opti virtual © 2026</span>
+        <span className="footer-mark">LUMVEO el salvador © 2026</span>
         <span>
           <ShieldCheck />
           Tu privacidad siempre va primero.

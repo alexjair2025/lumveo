@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "opti virtual" },
+      { title: "LUMVEO el salvador" },
       { name: "description", content: "Tu colección de monturas y espejo virtual." },
-      { property: "og:title", content: "opti virtual" },
+      { property: "og:title", content: "LUMVEO el salvador" },
       { property: "og:description", content: "Encuentra tu próxima mirada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

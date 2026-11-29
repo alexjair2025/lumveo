@@ -1,6 +1,6 @@
-# Inicio de opti virtual
+# Inicio de LUMVEO el salvador
 
-- [x] Confirmar nombre: opti virtual; una sola óptica.
+- [x] Confirmar nombre: LUMVEO el salvador; una sola óptica.
 - [x] Crear catálogo de muestra, filtros y selección de monturas.
 - [x] Implementar prototipo 2D con foto, cámara, seguimiento local y captura.
 - [x] Comprobar experiencia en escritorio y móvil.
