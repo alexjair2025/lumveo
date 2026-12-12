@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { framePlacement } from "./geometry";
-import { filterProducts } from "./products";
+import { filterProducts, products } from "./products";
 describe("Local 2D positioning", () => {
   it("scales the frame with eye distance", () => {
     const a = framePlacement({ x: 0.4, y: 0.4 }, { x: 0.6, y: 0.4 }, 1000, 1000);
@@ -30,5 +30,17 @@ describe("Catalog selection", () => {
   });
   it("shows only selected favorites", () => {
     expect(filterProducts("Todos", "", "Todas", true, ["aura"]).map((p) => p.id)).toEqual(["aura"]);
+  });
+  it("includes products loaded from the local catalog", () => {
+    const added = {
+      ...products[0],
+      id: "db-1",
+      name: "Mi modelo",
+      category: "De sol" as const,
+      shape: "Aviador",
+    };
+    expect(
+      filterProducts("De sol", "modelo", "Aviador", false, [], [added]).map((p) => p.id),
+    ).toEqual(["db-1"]);
   });
 });

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -12,7 +12,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { products, filterProducts } from "@/features/try-on/products";
+import type { Product } from "@/features/try-on/products";
 import { TryOn } from "@/features/try-on/try-on";
+import { apiJson } from "@/lib/catalog-api";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -34,6 +36,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
+  const [catalog, setCatalog] = useState(products),
+    [catalogError, setCatalogError] = useState("");
   const [category, setCategory] = useState("Todos"),
     [query, setQuery] = useState(""),
     [shape, setShape] = useState("Todas"),
@@ -43,7 +47,24 @@ function Index() {
     [selected, setSelected] = useState(products[0]),
     [sort, setSort] = useState("featured");
   const mirrorRef = useRef<HTMLDivElement>(null);
-  const visible = filterProducts(category, query, shape, favoritesOnly, favorites);
+  useEffect(() => {
+    let active = true;
+    apiJson<Product[]>("products")
+      .then((items) => {
+        if (active) setCatalog([...products, ...items]);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setCatalogError(
+            error instanceof Error ? error.message : "No se pudieron cargar los modelos locales.",
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const visible = filterProducts(category, query, shape, favoritesOnly, favorites, catalog);
   if (sort === "name") visible.sort((a, b) => a.name.localeCompare(b.name, "es"));
   function toggleFavorite(id: string) {
     setFavorites((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]));
@@ -183,6 +204,11 @@ function Index() {
               Disponibles para prueba virtual
             </span>
           </div>
+          {catalogError && (
+            <p className="text-sm text-destructive" role="status">
+              No se pudieron cargar los modelos guardados en XAMPP: {catalogError}
+            </p>
+          )}
           <div className="catalog-scroll" tabIndex={0} aria-label="Lista de monturas">
             <div className="product-grid">
               {visible.map((p) => (
@@ -261,7 +287,7 @@ function Index() {
             )}
             <p className="catalog-note">
               <Sparkles />
-              Colección de muestra · Los modelos comerciales se incorporarán después.
+              Colección de muestra y modelos del catálogo local.
             </p>
           </div>
         </section>
@@ -271,6 +297,9 @@ function Index() {
       </main>
       <footer className="app-footer">
         <span className="footer-mark">LUMVEO El Salvador © 2026</span>
+        <a href="/admin" className="text-sm text-muted-foreground hover:text-foreground">
+          Administrar catálogo
+        </a>
         <span>
           <ShieldCheck />
           Tu privacidad siempre va primero.

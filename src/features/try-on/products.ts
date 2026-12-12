@@ -98,8 +98,9 @@ export function filterProducts(
   shape: string,
   favoritesOnly: boolean,
   favorites: string[],
+  catalog: Product[] = products,
 ) {
-  return products.filter(
+  return catalog.filter(
     (p) =>
       (category === "Todos" || p.category === category) &&
       (shape === "Todas" || p.shape === shape) &&
